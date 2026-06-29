@@ -1,0 +1,33 @@
+# .gitignore — football_predict_montecarlo
+
+# --- Môi trường Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Dữ liệu nặng (không đẩy lên Git, để README hướng dẫn tải riêng) ---
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.json
+
+# --- Mô hình đã huấn luyện (file .pkl thường khá nặng) ---
+models/*.pkl
+
+# --- Output tạm / file hệ điều hành ---
+.DS_Store
+Thumbs.db
+*.log
+
+# --- VS Code ---
+.vscode/
+
+# --- File tạm khi convert/export ---
+*.tmp
+~$*

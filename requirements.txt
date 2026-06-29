@@ -1,0 +1,23 @@
+# requirements.txt — football_predict_montecarlo
+# Cài đặt: pip install -r requirements.txt
+
+# --- Xử lý dữ liệu ---
+pandas>=2.0
+numpy>=1.24
+
+# --- Học máy ---
+scikit-learn>=1.3
+xgboost>=2.0
+shap>=0.44
+
+# --- Trực quan hóa ---
+matplotlib>=3.7
+seaborn>=0.12
+
+# --- Lưu/load mô hình ---
+joblib>=1.3
+
+# --- Notebook ---
+jupyter>=1.0
+notebook>=7.0
+nbformat>=5.9

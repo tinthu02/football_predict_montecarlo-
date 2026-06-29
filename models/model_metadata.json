@@ -1,0 +1,34 @@
+{
+  "feature_cols": [
+    "elo_diff",
+    "home_elo",
+    "away_elo",
+    "form_diff",
+    "home_form_5",
+    "away_form_5",
+    "home_attack_strength",
+    "away_attack_strength",
+    "home_defense_strength",
+    "away_defense_strength",
+    "h2h_goal_diff",
+    "home_days_rest",
+    "away_days_rest",
+    "home_total_matches",
+    "away_total_matches",
+    "tournament_type",
+    "is_neutral"
+  ],
+  "label_map": {
+    "home_win": 0,
+    "draw": 1,
+    "away_win": 2
+  },
+  "label_names": [
+    "home_win",
+    "draw",
+    "away_win"
+  ],
+  "split_date": "2023-01-01",
+  "test_accuracy": 0.6094870380584666,
+  "test_log_loss": 0.8593761324882507
+}
