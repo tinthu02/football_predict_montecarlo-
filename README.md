@@ -43,10 +43,12 @@ football_predict_montecarlo/
 │   ├── 02_ml_modeling.ipynb      # Feature engineering, huấn luyện & so sánh 4 mô hình
 │   └── 03_monte_carlo.ipynb      # Mô phỏng Monte Carlo World Cup 2026
 ├── src/
+│   ├── __init__.py             # export gộp API của package
 │   ├── elo_engine.py          # Elo Rating Engine (công thức, K-factor, seed inheritance)
 │   ├── data_preprocessing.py  # Tạo đặc trưng cho ML (tối ưu O(n))
 │   └── simulator.py           # Cache xác suất + mô phỏng Monte Carlo knockout
 ├── tests/
+│   ├── __init__.py
 │   └── test_elo_and_features.py   # 23 unit test cho elo_engine, data_preprocessing, simulator
 ├── models/                    # Mô hình đã huấn luyện (.pkl) + metadata
 ├── output/

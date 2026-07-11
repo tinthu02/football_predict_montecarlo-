@@ -518,8 +518,8 @@ if __name__ == "__main__":
             fn()
             print(f"✓ {fn.__name__}")
             passed += 1
-        except AssertionError as e:
-            print(f"✗ {fn.__name__}: {e}")
+        except Exception as e:
+            print(f"✗ {fn.__name__}: {type(e).__name__}: {e}")
             failed += 1
 
     print(f"\n{passed} passed, {failed} failed")
