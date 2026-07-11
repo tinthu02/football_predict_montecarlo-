@@ -29,6 +29,6 @@
     "away_win"
   ],
   "split_date": "2023-01-01",
-  "test_accuracy": 0.6094870380584666,
-  "test_log_loss": 0.8593761324882507
+  "test_accuracy": 0.6111716621253406,
+  "test_log_loss": 0.8589601516723633
 }

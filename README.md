@@ -103,10 +103,11 @@ python -m tests.test_elo_and_features   # Chạy toàn bộ 23 unit test
 | Mô hình | Accuracy | Log-loss |
 |---|---|---|
 | **XGBoost (đã tune)** | **0,610** | **0,859** |
-| Logistic Regression | 0,608 | 0,861 |
-| Random Forest | 0,604 | 0,865 |
-| KNN (k=75) | 0,598 | 0,881 |
-| Baseline (luôn đoán home_win) | 0,473 | — |
+| Logistic Regression | 0,6090 | 0,8605 |
+| Random Forest | 0,6057 | 0,8638 |
+| KNN (k=75) | 0,5986 | 0,8808 |
+| Baseline (luôn đoán home_win) | 0,4722 | — |
+
 
 Dự đoán xác suất vô địch World Cup 2026 (top 5, theo mô phỏng 100.000 lượt):
 **Argentina (~23%) > Spain (~16%) > France (~14%) > Brazil (~8%) > England (~8%)**
