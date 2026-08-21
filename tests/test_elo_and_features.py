@@ -26,10 +26,38 @@ from src.data_preprocessing import (
 from src.simulator import (
     ProbabilityCache,
     TeamSnapshot,
+    render_bracket_tree,
     run_monte_carlo,
     simulate_knockout_bracket,
     simulate_knockout_match,
 )
+from src.eda_report import build_eda_report
+
+
+# ----------------------------------------------------------------------------
+# Test báo cáo EDA
+# ----------------------------------------------------------------------------
+
+def test_build_eda_report_creates_summary_and_plots(tmp_path):
+    import pandas as pd
+
+    matches = pd.DataFrame(
+        [
+            {"date": "2020-01-01", "home_team": "A", "away_team": "B", "home_score": 2, "away_score": 1, "tournament": "Friendly", "neutral": False},
+            {"date": "2020-02-01", "home_team": "B", "away_team": "C", "home_score": 0, "away_score": 0, "tournament": "Friendly", "neutral": False},
+            {"date": "2021-01-01", "home_team": "C", "away_team": "A", "home_score": 1, "away_score": 3, "tournament": "World Cup", "neutral": True},
+        ]
+    )
+    summary, figure_paths = build_eda_report(matches, output_dir=tmp_path)
+
+    assert summary["match_count"] == 3
+    assert summary["team_count"] == 3
+    assert summary["date_min"] == pd.Timestamp("2020-01-01")
+    assert summary["date_max"] == pd.Timestamp("2021-01-01")
+    assert summary["tournament_distribution"]["Friendly"] == 2
+    assert len(figure_paths) == 3
+    for path in figure_paths:
+        assert path.exists()
 
 
 # ----------------------------------------------------------------------------
@@ -180,6 +208,19 @@ def test_get_tournament_type():
     assert get_tournament_type("UEFA Euro qualification") == 2
     assert get_tournament_type("Friendly") == 3
     assert get_tournament_type("Some Random Cup") == 4
+
+
+def test_render_bracket_tree_for_32_teams():
+    teams = [f"Team {i}" for i in range(1, 33)]
+    tree = render_bracket_tree(teams)
+
+    assert "Round of 32" in tree
+    assert "Round of 16" in tree
+    assert "Quarterfinals" in tree
+    assert "Semifinals" in tree
+    assert "Final" in tree
+    assert "Team 1 vs Team 2" in tree
+    assert "Team 31 vs Team 32" in tree
 
 
 # ----------------------------------------------------------------------------

@@ -64,10 +64,12 @@ from .simulator import (
     compute_team_snapshots,
     build_match_features,
     ProbabilityCache,
+    render_bracket_tree,
     simulate_knockout_match,
     simulate_knockout_bracket,
     run_monte_carlo,
 )
+from .eda_report import build_eda_report
 
 __all__ = [
     "__version__",
@@ -100,7 +102,10 @@ __all__ = [
     "compute_team_snapshots",
     "build_match_features",
     "ProbabilityCache",
+    "render_bracket_tree",
     "simulate_knockout_match",
     "simulate_knockout_bracket",
     "run_monte_carlo",
+    # eda_report
+    "build_eda_report",
 ]

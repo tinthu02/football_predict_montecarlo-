@@ -3,7 +3,7 @@ simulator.py
 ============
 Mô phỏng Monte Carlo cho vòng knockout World Cup (round of 32 -> chung kết).
 
-KIẾN TRÚC HIỆU NĂNG (quan trọng — đọc trước khi sửa code):
+KIẾN TRÚC HIỆU NĂNG:
 
 1. TÁCH BIỆT MODEL VÀ SIMULATION
    Gọi `model.predict_proba()` là tốn kém (CPU-heavy). Với 32 đội, số cặp đối
@@ -301,6 +301,48 @@ def simulate_knockout_match(
 # ----------------------------------------------------------------------------
 # 4. Mô phỏng toàn bộ cây đấu loại trực tiếp (round of 32 -> final)
 # ----------------------------------------------------------------------------
+
+def render_bracket_tree(bracket: list[str]) -> str:
+    """
+    Tạo chuỗi mô tả cây đấu loại trực tiếp theo đúng thứ tự vòng loại.
+
+    Hàm này không mô phỏng kết quả, chỉ vẽ cấu trúc bracket bằng text để
+    người dùng dễ nhìn thấy sơ đồ 32 đội hoặc các kích thước khác (8/16/32).
+    """
+    assert len(bracket) > 0 and (len(bracket) & (len(bracket) - 1)) == 0, \
+        "Số đội trong bracket phải là lũy thừa của 2"
+
+    lines: list[str] = []
+    lines.append("Round of 32")
+    for i in range(0, len(bracket), 2):
+        home, away = bracket[i], bracket[i + 1]
+        lines.append(f"  {home} vs {away}")
+
+    if len(bracket) >= 16:
+        lines.append("")
+        lines.append("Round of 16")
+        for i in range(0, len(bracket) // 2, 2):
+            lines.append(f"  Winner of {bracket[i]} vs {bracket[i + 1]}")
+
+    if len(bracket) >= 8:
+        lines.append("")
+        lines.append("Quarterfinals")
+        for i in range(0, len(bracket) // 4, 2):
+            lines.append(f"  Winner of match {i + 1} vs Winner of match {i + 2}")
+
+    if len(bracket) >= 4:
+        lines.append("")
+        lines.append("Semifinals")
+        lines.append("  Winner of Quarterfinal 1 vs Winner of Quarterfinal 2")
+        lines.append("  Winner of Quarterfinal 3 vs Winner of Quarterfinal 4")
+
+    if len(bracket) >= 2:
+        lines.append("")
+        lines.append("Final")
+        lines.append("  Winner of Semifinal 1 vs Winner of Semifinal 2")
+
+    return "\n".join(lines)
+
 
 def simulate_knockout_bracket(
     bracket: list[str],

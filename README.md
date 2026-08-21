@@ -7,29 +7,36 @@ của các đội tại World Cup 2026.
 
 ## Tổng quan quy trình
 
+Pipeline đầy đủ từ dữ liệu thô đến dự đoán kết quả World Cup 2026.
+
+```mermaid
+flowchart TD
+    A["Dữ liệu thô<br/>results.csv + dữ liệu scrape"] --> B["1. Elo Engine<br/>src/elo_engine.py"]
+    B --> C["2. Feature Engineering<br/>src/data_preprocessing.py"]
+    C --> D["3. Huấn luyện mô hình ML<br/>notebooks/02_ml_modeling.ipynb"]
+    D --> E["4. Dự đoán xác suất trận đấu<br/>XGBoost / Logistic / RF / KNN"]
+    E --> F["5. Monte Carlo Simulator<br/>src/simulator.py"]
+    F --> G["6. Kết quả vòng knockout<br/>output/predictions_wc2026.csv"]
 ```
-results.csv (1872-2026)
-        │
-        ▼
-┌───────────────────┐      ┌──────────────────────┐
-│  src/elo_engine.py │ ───▶ │ data_preprocessing.py │  ──▶  final_features.csv
-│  (Elo Rating v2)   │      │  (17 đặc trưng/trận)  │       (49.477 trận)
-└───────────────────┘      └──────────────────────┘
-                                       │
-                                       ▼
-                          02_ml_modeling.ipynb
-                  (Logistic Regression / KNN / RF / XGBoost)
-                                       │
-                                       ▼
-                            models/football_model.pkl
-                                       │
-                                       ▼
-                          03_monte_carlo.ipynb + simulator.py
-                    (100.000 lượt mô phỏng vòng knockout WC 2026)
-                                       │
-                                       ▼
-                       output/predictions_wc2026.csv
+
+### Kiến trúc hệ thống theo tầng
+
+- Tầng dữ liệu: đọc và làm sạch lịch sử trận đấu, đồng thời xây dựng Elo và các feature theo thời gian.
+- Tầng học máy: huấn luyện nhiều mô hình để dự đoán xác suất thắng/hòa/thua của từng trận đấu.
+- Tầng mô phỏng: dùng Monte Carlo để chạy hàng chục nghìn vòng giải đấu giả lập và ước lượng khả năng vô địch.
+
+### Báo cáo EDA nhanh
+
+Bạn có thể tạo ngay thống kê mô tả và 3 biểu đồ EDA cơ bản bằng lệnh sau:
+
+```bash
+python -c "from pathlib import Path; from src.eda_report import build_eda_report; import pandas as pd; df = pd.read_csv('data/raw/results.csv'); summary, figures = build_eda_report(df, output_dir=Path('output/figures')); print(summary)"
 ```
+
+Các file hình ảnh sẽ được sinh ra tại `output/figures/`:
+- `eda_elo_distribution.png`
+- `eda_matches_by_year.png`
+- `eda_home_result_distribution.png`
 
 ## Cấu trúc thư mục
 

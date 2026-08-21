@@ -26,12 +26,17 @@ DEFAULT_ELO = 1500.0
 
 #: Bộ tham số "v1" — công thức gốc theo đúng quy ước công khai của eloratings.net
 #: (K-factor cho mỗi loại giải đấu). Giữ lại để đối chiếu/tái lập kết quả cũ.
+#: LƯU Ý: k_qualif=40 và k_default=30 (không phải 30/40 như phiên bản trước) — đây là
+#: đúng quy ước gốc: K=40 cho vòng loại World Cup/giải lục địa và các giải lớn khác,
+#: K=30 cho MỌI giải đấu còn lại. Bản trước bị đảo ngược 2 giá trị này do nhầm lẫn khi
+#: chuyển thể từ mô tả sang code — đã phát hiện và sửa qua đối chiếu lại với tài liệu
+#: gốc eloratings.net/about (xem notebooks/01_eda_and_elo.ipynb, mục 7.4).
 V1_PARAMS = dict(
     k_world_cup=60,
-    k_qualif=30,
+    k_qualif=40,
     k_continental=50,
     k_friendly=20,
-    k_default=40,
+    k_default=30,
     home_adv=100.0,
 )
 
@@ -39,6 +44,11 @@ V1_PARAMS = dict(
 #: khớp tốt hơn với dữ liệu Elo thật scrape từ eloratings.net (MAE 87.4 -> 74.4
 #: trên giai đoạn 2010-2025, đo trên các đội có >=20 lần xuất hiện trong dữ
 #: liệu tham chiếu). Đây là bộ tham số DÙNG CHÍNH THỨC cho pipeline ML.
+#: TODO: các giá trị dưới đây được grid-search TRƯỚC KHI sửa lỗi đảo ngược
+#: k_qualif/k_default ở V1_PARAMS (xem ghi chú phía trên). Vì grid-search scale
+#: trực tiếp từ V1_PARAMS làm baseline, cần CHẠY LẠI mục 7.4 trong
+#: notebooks/01_eda_and_elo.ipynb với baseline đã sửa để xác nhận lại scale tối
+#: ưu và MAE — các con số 42/21/35/14/28 và MAE=74.4 bên dưới có thể thay đổi.
 V2_PARAMS = dict(
     k_world_cup=42,
     k_qualif=21,
